@@ -1,0 +1,6 @@
+{
+  "name": "Shabeer AI Video Bot & Studio",
+  "description": "AI Video Bot and full-stack production studio for creating captioned, voiced, and reliably downloadable 16:9 YouTube story videos and 9:16 Shorts in Urdu, Hindi, and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

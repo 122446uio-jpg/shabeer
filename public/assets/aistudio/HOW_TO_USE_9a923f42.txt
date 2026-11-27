@@ -1,0 +1,30 @@
+============================================================
+  SHABEER AI VIDEO MAKER v7 — Desktop App
+============================================================
+PEHLI DAFA SETUP
+1. Python 3.10+ install karein (python.org) — "Add python.exe to PATH" tick karein.
+2. install.bat chalayein. Ye zaroori cheezein install karta hai AUR
+   Desktop + Start Menu par "Shabeer AI Video Maker" shortcut (apne logo ke saath) bana deta hai.
+3. Ab Desktop ke icon se kholein — tool apni window mein khulega (Chrome tab nahi).
+   (Windows 10 par WebView2 na ho to tool khud Edge/Chrome ki bina-address-bar app window use karega.)
+   Masla aaye to app.log file dekhein, ya run.bat se kholein (console dikhega).
+   Purana Chrome-tab tareeqa: run_in_browser.bat
+
+TABS
+- Story Video : script paste karein YA apni audio upload karein. Video stock clips se banti hai.
+- Stock Videos: background (AUTO ya khud search), har scene ki length (default 20 sec), Pixabay/Pinterest/Coverr.
+- Bulk x3     : ek saath 3 videos (har ek script ya audio). Jab ye 3 ban jayein tab agli 3.
+- Keys        : Pixabay / Coverr / Pinterest keys.
+- History (neeche, hamesha nazar aati hai): live progress, aur tayyar hote hi DOWNLOAD.
+
+VOICE
+- Muft Edge neural voices (Hindi, Urdu, English) — koi key nahi, internet chahiye. "SUN KAR DEKHEIN" se pehle sun lein.
+- Gemini hata diya gaya hai.
+
+AUTO BACKGROUND (bina Gemini)
+- Script ki zaban Hindi/Urdu ho to Whisper uska angrezi text banata hai (muft, local) aur usi se
+  har scene ke stock-search keywords nikalte hain. Stock Videos tab mein "Auto theme" (rain, village, court...) dein to aur behtar.
+
+CAPTIONS Hindi/Urdu
+- Default font (DejaVu) mein Hindi/Urdu ke huroof nahi hote. fonts folder mein caption_bold.ttf aur
+  caption_regular.ttf rakh dein (jaise Noto Sans Devanagari / Noto Naskh Arabic) — tool unhein khud use karega.

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090f1f"><link rel="icon" href="/assets/icon.png">
+<title>Shabeer AI Video Maker — Studio</title>
+<style>
+  * { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #eef1f7; color: #111c30; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; background: #fff; margin: 8px 10px 0; padding: 7px 14px; border-radius: 14px; border: 1px solid #cbd5e4; flex: 0 0 auto; }
+  .logo { background: #2563eb; color: #fff; font-weight: 800; font-size: 19px; width: 46px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  header h1 { font-size: 19px; margin: 0; }
+  header .sub { color: #60708a; font-size: 12px; }
+  .spacer { flex: 1; }
+  .tabbtn { border: 2px solid #2563eb; background: #f3f6fb; color: #2563eb; font-weight: 700; padding: 7px 18px; border-radius: 10px; cursor: pointer; font-size: 14px; }
+  .tabbtn.active { background: #2563eb; color: #fff; }
+  .phone { background: #2563eb; color: #fff; font-weight: 700; padding: 7px 16px; border-radius: 20px; font-size: 14px; }
+  .main { flex: 1; min-height: 0; display: grid; grid-template-columns: 400px minmax(0, 1fr) 340px; gap: 10px; padding: 10px; }
+  .col { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
+  .card { background: #fff; border: 1px solid #cbd5e4; border-radius: 14px; padding: 10px 12px; }
+  .card.grow { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .card h2 { margin: 0 0 2px; font-size: 14px; color: #2563eb; letter-spacing: .4px; display: inline-block; }
+  .card .hint { color: #60708a; font-size: 12px; margin: 4px 0 6px; }
+  textarea { width: 100%; height: 56px; border: 1px solid #cbd5e4; border-radius: 10px; background: #f3f6fb; padding: 8px; font-size: 14px; resize: none; }
+  input[type=text], input[type=password], select { border: 1px solid #cbd5e4; border-radius: 9px; background: #f3f6fb; padding: 6px 8px; font-size: 13px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn { background: #2563eb; color: #fff; border: none; font-weight: 700; padding: 8px 16px; border-radius: 9px; cursor: pointer; font-size: 14px; }
+  .btn.ghost { background: #f3f6fb; color: #2563eb; border: 2px solid #2563eb; }
+  .btn.big { width: 100%; padding: 11px; font-size: 16px; letter-spacing: .5px; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .seg { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+  .seg button { padding: 6px 13px; border-radius: 9px; border: 1px solid #cbd5e4; background: #f3f6fb; font-weight: 700; cursor: pointer; font-size: 13px; color: #111c30; }
+  .seg button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; overflow-y: auto; padding-right: 2px; }
+  .style-card { border: 2px solid #cbd5e4; border-radius: 10px; overflow: hidden; cursor: pointer; background: #f3f6fb; }
+  .style-card.sel { border-color: #2563eb; box-shadow: 0 0 0 2px #2563eb33; }
+  .style-card img { width: 100%; height: 44px; object-fit: cover; display: block; }
+  .style-card .nm { padding: 3px 4px; font-size: 11px; font-weight: 700; text-align: center; line-height: 1.25; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; overflow-y: auto; flex: 1; min-height: 0; align-content: flex-start; padding-right: 2px; }
+  .chips.off { opacity: .35; pointer-events: none; }
+  .chip { background: #121218; color: #fff; border: 2px solid #3a3f4d; padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .chip.sel { border-color: #2563eb; background: #2563eb; }
+  .switch-row { display: flex; align-items: center; gap: 10px; background: #eef3fe; border: 2px solid #2563eb; border-radius: 11px; padding: 7px 11px; margin-bottom: 8px; }
+  .switch-row .lbl { font-weight: 800; font-size: 13px; }
+  .switch-row .desc { font-size: 11px; color: #60708a; }
+  .tgl { margin-left: auto; display: flex; border-radius: 18px; overflow: hidden; border: 2px solid #2563eb; flex: 0 0 auto; }
+  .tgl button { border: none; padding: 6px 16px; font-weight: 800; font-size: 13px; cursor: pointer; background: #fff; color: #2563eb; }
+  .tgl button.on { background: #2563eb; color: #fff; }
+  video.player { width: 100%; border-radius: 10px; background: #0a1428; display: block; }
+  img.still { width: 100%; border-radius: 10px; display: none; }
+  .stock-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; overflow-y: auto; max-height: 118px; }
+  .stock-item { border: 1px solid #cbd5e4; border-radius: 9px; padding: 5px; font-size: 11px; background: #f3f6fb; }
+  .stock-item .t { font-weight: 700; margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .log { background: #0d1526; color: #b7f0c0; font-family: Consolas, monospace; font-size: 11px; border-radius: 9px; padding: 8px; height: 66px; overflow-y: auto; white-space: pre-wrap; }
+  .keyrow { display: flex; gap: 7px; margin-top: 6px; align-items: center; }
+  .keyrow label { width: 112px; font-size: 12px; font-weight: 700; }
+  .keyrow input { flex: 1; min-width: 0; }
+  .ok { color: #15803d; font-weight: 700; font-size: 11px; }
+  .hidden { display: none !important; }
+  .charprev { max-height: 64px; border-radius: 9px; border: 1px solid #cbd5e4; }
+  .hist-list { overflow-y: auto; flex: 1; min-height: 0; padding-right: 2px; }
+  .hist-row { background: #f3f6fb; border: 1px solid #cbd5e4; border-radius: 10px; padding: 7px 10px; margin-top: 7px; }
+  .hist-top { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  .badge { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 11px; color: #fff; }
+  .badge.working { background: #2563eb; } .badge.queued { background: #94a3b8; }
+  .badge.done { background: #15803d; } .badge.error { background: #dc2626; }
+  .pbar { height: 8px; background: #dde4f0; border-radius: 5px; margin-top: 6px; overflow: hidden; }
+  .pbar > div { height: 100%; background: #2563eb; border-radius: 5px; transition: width .6s; }
+  #bulkView { grid-template-columns: 1fr; overflow-y: auto; display: block; }
+  @media (max-width: 1250px) { .main { grid-template-columns: 350px minmax(0, 1fr) 300px; } .grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Studio dashboard redesign — keeps the original workflow and element IDs intact. */
+:root{color-scheme:dark;--bg:#080e1c;--panel:#101a2d;--panel2:#14213a;--surface:#0c1527;--text:#e8efff;--muted:#91a2bf;--line:#263754;--accent:#6d8cff;--accent2:#9b7bff;--input:#0b1425;--good:#35c995;--shadow:0 16px 44px rgba(0,0,0,.22)}
+body{height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto;display:block;background:radial-gradient(ellipse at 10% -10%,#1c2e58 0,transparent 42%),var(--bg);color:var(--text);padding:0 22px 34px}
+header{position:sticky;top:0;z-index:20;max-width:1700px;margin:14px auto 0;padding:13px 17px;background:rgba(12,21,39,.92);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);color:var(--text)}
+.logo{width:42px;height:42px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 30%,transparent)}
+header h1{font-size:16px;letter-spacing:.1px}header .sub{color:var(--muted)}
+.header-meta{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px;margin-right:8px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 12px var(--good)}
+.theme-control{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.8px}.theme-control+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:8px 10px}
+.tabbtn{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:9px 13px}.tabbtn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border-color:transparent}
+.phone{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-size:12px}
+.dashboard-overview{max-width:1700px;margin:20px auto 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:stretch}
+.welcome{grid-column:1/-1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:23px 27px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),var(--panel) 60%,color-mix(in srgb,var(--accent2) 13%,var(--panel)));box-shadow:var(--shadow)}
+.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.8px;color:var(--accent)}.welcome h2{font-size:24px;letter-spacing:-.6px;margin:7px 0 5px;color:var(--text)}.welcome p{font-size:13px;color:var(--muted);margin:0}.welcome-mark{font-size:48px;font-weight:950;color:color-mix(in srgb,var(--accent) 45%,transparent);padding:0 18px}.welcome-mark span{color:var(--accent2)}
+.stat-grid{grid-column:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--accent) 16%,var(--panel2));color:var(--accent);font-size:19px}.stat-card small,.stat-card span:last-child{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.7px}.stat-card strong{display:block;color:var(--text);font-size:22px;line-height:1.25}.stat-card span:last-child{font-size:10px;font-weight:500;letter-spacing:0}
+.workspace-nav{grid-column:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:390px;padding:11px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.nav-caption{width:100%;font-size:9px;color:var(--muted);font-weight:900;letter-spacing:1.3px;padding:0 5px 3px}.nav-link{border:1px solid transparent;border-radius:9px;padding:8px 10px;background:transparent;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer}.nav-link:hover,.nav-link.active{background:var(--panel2);border-color:var(--line);color:var(--text)}.nav-link.active{color:var(--accent)}.nav-note{width:100%;font-size:9px;color:var(--muted);padding:2px 5px}
+.main{max-width:1700px;margin:0 auto;min-height:0;display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(330px,1fr) minmax(290px,.9fr);gap:14px;padding:0}.col{overflow:visible;min-height:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;color:var(--text);box-shadow:var(--shadow)}.card h2{color:var(--accent);font-size:11px;letter-spacing:1px}.card .hint{color:var(--muted)}
+textarea,input[type=text],input[type=password],select{background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:9px}textarea::placeholder,input::placeholder{color:color-mix(in srgb,var(--muted) 72%,transparent)}
+.btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border-radius:10px}.btn.ghost{background:var(--panel2);color:var(--accent);border:1px solid var(--line)}.btn.big{box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 20%,transparent)}
+.seg button{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}.seg button.active{background:var(--accent);color:#fff;border-color:var(--accent)}.style-card,.stock-item,.hist-row{background:var(--surface);border-color:var(--line);color:var(--text)}.style-card.sel{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}.switch-row{background:var(--panel2);border:1px solid var(--line)}.tgl{border-color:var(--line)}.tgl button{background:var(--surface);color:var(--accent)}.tgl button.on{background:var(--accent);color:#fff}.pbar{background:var(--panel2)}.pbar>div{background:linear-gradient(90deg,var(--accent),var(--accent2))}.keyrow label{color:var(--muted)}
+#bulkView{max-width:1700px;margin:0 auto;display:block;overflow:visible}#bulkView>.card{max-width:1100px;margin:0 auto}
+@media(max-width:1150px){body{padding:0 14px 25px}.main{grid-template-columns:minmax(280px,1fr) minmax(280px,1fr)}.main>.col:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.main>.col:last-child>.card:last-child{grid-column:1/-1}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-nav{max-width:none}}
+@media(max-width:720px){body{padding:0 9px 20px}header{position:relative;flex-wrap:wrap;margin-top:8px;gap:8px}header h1{font-size:14px}.header-meta,.phone{display:none}.theme-control{margin-left:auto}.dashboard-overview{margin-top:12px;grid-template-columns:1fr}.welcome{padding:18px}.welcome h2{font-size:19px}.welcome-mark{font-size:34px;padding:0}.stat-grid{grid-column:1;gap:7px}.stat-card{padding:10px;gap:8px}.stat-icon{width:30px;height:30px}.workspace-nav{grid-column:1}.main{display:flex;flex-direction:column}.main>.col{display:flex!important;flex-direction:column}.main>.col:last-child>.card:last-child{grid-column:auto}.card{padding:12px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}#bulkView>.card{padding:13px}.keyrow label{width:92px}}
+/* Alternate theme palettes */
+body[data-theme="white"]{color-scheme:light;--bg:#edf2f8;--panel:#fff;--panel2:#f1f5fb;--surface:#f8faff;--text:#17243b;--muted:#64748b;--line:#d9e2ef;--accent:#2563eb;--accent2:#0ea5e9;--input:#f8faff;--shadow:0 12px 32px rgba(27,48,83,.07);background:radial-gradient(ellipse at 10% -10%,#dce9ff 0,transparent 45%),var(--bg)}
+body[data-theme="neon"]{--bg:#080611;--panel:#151023;--panel2:#211735;--surface:#100c1c;--text:#f4edff;--muted:#b1a2c9;--line:#392750;--accent:#c05cff;--accent2:#27d8e8;--input:#100c1c}
+body[data-theme="emerald"]{--bg:#07130f;--panel:#10231c;--panel2:#183329;--surface:#0b1b15;--text:#e4f7ed;--muted:#9bb8a8;--line:#294b3b;--accent:#27c78a;--accent2:#a3d977;--input:#0b1b15}
+body[data-theme="glass"]{--bg:#071425;--panel:rgba(20,43,69,.86);--panel2:rgba(36,75,110,.65);--surface:rgba(9,28,49,.8);--text:#e8f6ff;--muted:#a3c0d5;--line:rgba(132,190,224,.28);--accent:#52c7ff;--accent2:#8d8bff;--input:rgba(5,20,37,.75);--shadow:0 16px 48px rgba(0,0,0,.25)}
+body[data-theme="glass"] .card,body[data-theme="glass"] header,body[data-theme="glass"] .stat-card,body[data-theme="glass"] .welcome,body[data-theme="glass"] .workspace-nav{backdrop-filter:blur(18px)}
+body[data-theme="gold"]{--bg:#100e0b;--panel:#1e1a14;--panel2:#2b2419;--surface:#17140f;--text:#f7efdf;--muted:#b8a98d;--line:#51432b;--accent:#d6ad62;--accent2:#f0d79b;--input:#17140f}
+
+header h1{color:#fff!important}header .sub{color:#b7c3d9!important}
+#bulkView,#stockView,#keysView,#historyWrap{display:grid;grid-template-columns:minmax(0,1fr)!important;width:min(900px,100%);margin-left:auto;margin-right:auto}#bulkView>.card{max-width:none!important}#bulkView.hidden,#stockView.hidden,#keysView.hidden{display:none}#historyWrap>.col{width:100%}.logo-img{width:38px;height:38px;border-radius:10px;display:block}.logo-img.big{width:72px;height:72px;border-radius:18px}#histCap{font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo-img" src="/assets/icon.png" alt="Shabeer AI Video Maker">
+  <div><h1>Shabeer AI Video Maker</h1><div class="sub">Script se professional video — minutes mein</div></div>
+  <div class="spacer"></div>
+  <div class="header-meta"><span class="live-dot"></span><span>STUDIO WORKSPACE</span></div>
+  <label class="theme-control" for="themeSelect">THEME</label>
+  <select id="themeSelect" aria-label="Choose dashboard theme">
+    <option value="midnight">Midnight Pro</option><option value="white">Pure White Pro</option>
+    <option value="neon">Neon AI</option><option value="emerald">Emerald Studio</option>
+    <option value="glass">Glass Fusion</option><option value="gold">Luxury Gold</option>
+  </select>
+  <button class="tabbtn active" id="tabCreate">Story Video</button>
+  <button class="tabbtn" id="tabStock">Stock Videos</button>
+  <button class="tabbtn" id="tabBulk">Bulk x3</button>
+  <button class="tabbtn" id="tabKeys">Keys</button>
+  <div class="phone">03478808640</div>
+</header>
+
+<section class="dashboard-overview" id="overview">
+  <div class="welcome"><div><div class="eyebrow">CREATOR WORKSPACE</div><h2>Your video studio, at a glance.</h2><p>Plan, create, preview and manage your AI videos from one place.</p></div><img class="logo-img big" src="/assets/icon.png" alt=""></div>
+  <div class="stat-grid">
+    <div class="stat-card"><span class="stat-icon">✦</span><div><small>VIDEO STYLES</small><strong id="statStyles">13</strong><span>Ready to use</span></div></div>
+    <div class="stat-card"><span class="stat-icon">▤</span><div><small>CAPTION DESIGNS</small><strong id="statCaptions">63</strong><span>Creative templates</span></div></div>
+    <div class="stat-card"><span class="stat-icon">◉</span><div><small>AI VOICES</small><strong id="statVoices">30</strong><span>Muft Edge voices</span></div></div>
+    <div class="stat-card"><span class="stat-icon">⇧</span><div><small>RENDER CAPACITY</small><strong>3</strong><span>Concurrent job slots</span></div></div>
+  </div>
+  <nav class="workspace-nav" aria-label="Workspace navigation"><span class="nav-caption">WORKSPACE</span><button class="nav-link active" data-target="createView">＋ Story Video</button><button class="nav-link" data-target="stockView">▶ Stock Videos</button><button class="nav-link" data-target="bulkView">▦ Bulk x3</button><button class="nav-link" data-target="keysView">⚙ Keys</button><button class="nav-link" data-target="historyCard">◷ History</button><span class="nav-note">Aapke projects isi computer par rehte hain.</span></nav>
+</section>
+<div class="main" id="createView">
+  <div class="col">
+    <div class="card">
+      <h2>STORY VIDEO</h2>
+      <div class="hint">Script paste karein ya apni audio upload karein — poori video stock clips se banegi. Background Stock Videos tab mein tay hota hai (default AUTO).</div>
+      <div class="seg">
+        <button id="segScript" class="active">Paste Script</button>
+        <button id="segAudio">Upload Audio</button>
+        <span class="hint" style="margin:4px 0 0">audio se bhi video bann sakta hai</span>
+      </div>
+      <div id="scriptBox">
+        <textarea id="script" placeholder="Apna poora story script yahan paste karein... AI voiceover, scenes, captions — sab khud tayyar hoga."></textarea>
+      </div>
+      <div id="audioBox" class="hidden">
+        <input type="file" id="audioFile" accept="audio/*">
+        <span class="hint" id="audioName">koi audio nahi chuna</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label><b>Voice:</b></label>
+        <select id="voiceSel"></select>
+        <button class="btn ghost" id="voicePlayBtn" style="padding:5px 10px;font-size:12px">▶ SUN KAR DEKHEIN</button>
+        <audio id="voiceAudio" controls style="display:none;height:30px"></audio>
+        <span class="hint" id="voicePlayMsg" style="margin:0"></span>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label><b>Channel:</b></label>
+        <input type="text" id="channelName" placeholder="Style 07 plate" style="width:130px">
+        <label><b>Quality:</b></label>
+        <select id="quality"><option value="test">Test 720p</option><option value="final">Final 1080p</option></select>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <input type="text" id="title" placeholder="Video ka title (file name ke liye)" style="flex:1">
+      </div>
+      <button class="btn big" id="generateBtn" style="margin-top:8px">GENERATE VIDEO</button>
+      <div class="log" id="jobLog" style="margin-top:8px">Tool tayyar hai — script ya audio dein, style + caption chunein. AUTO Background par pehle har scene ka preview banega.</div>
+      <section class="preview-panel hidden" id="autoPreviewPanel">
+        <h3>AI Scene Preview — Render se pehle review karein</h3>
+        <div class="hint" id="autoPreviewSummary">AI har scene ke liye stock footage dhoond raha hai.</div>
+        <div class="preview-scenes" id="autoPreviewScenes"></div>
+        <div class="preview-actions">
+          <button class="btn big" id="approvePreviewBtn" style="width:auto">APPROVE ALL & RENDER</button>
+          <button class="btn ghost" id="discardPreviewBtn">DISCARD PREVIEW</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="card">
+      <h2>CHARACTER</h2>
+      <button class="btn ghost" id="rembgBtn" style="float:right;padding:5px 11px;font-size:12px">REMOVE BACKGROUND</button>
+      <div class="hint">Character/scene image. Cutout styles ke liye background khud remove ho jayega. Styles 12, 13 faceless hain.</div>
+      <div class="row">
+        <input type="file" id="imgFile" accept="image/*">
+        <img id="charPrev" class="charprev hidden">
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label style="font-size:12px">Saved:</label>
+        <select id="charSel"><option value="">— koi nahi —</option></select>
+        <input type="text" id="charSaveName" placeholder="Naam" style="width:100px">
+        <button class="btn ghost" id="charSaveBtn" style="padding:5px 11px;font-size:12px">SAVE</button>
+      </div>
+    </div>
+
+
+  </div>
+
+  <div class="col">
+    <div class="card grow" style="flex:1.2">
+      <h2>VIDEO STYLES — REVENGE STORIES (13)</h2>
+      <span class="hint" style="margin-left:6px">ye saare styles Revenge Stories ke hain — click karein, upar-daaein preview chalega</span>
+      <div class="grid" id="styleGrid"></div>
+    </div>
+
+    <div class="card grow">
+      <h2>CAPTION TEMPLATES (63)</h2>
+      <div class="switch-row">
+        <div>
+          <div class="lbl">TEMPLATE CAPTION</div>
+          <div class="desc" id="capModeDesc">ON hai — style ki apni asal caption lagegi.</div>
+        </div>
+        <div class="tgl">
+          <button id="capOn" class="on">ON</button>
+          <button id="capOff">OFF</button>
+        </div>
+      </div>
+      <div class="hint">Apna caption lagana ho to TEMPLATE CAPTION <b>OFF</b> karke neeche se koi bhi caption click karein — wahi lagega. Click par uska look preview mein dikhega.</div>
+      <div class="chips off" id="capChips"></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card">
+      <h2>PREVIEW</h2>
+      <span class="hint" style="float:right;margin:2px 0 0">style click = usi ka 10s preview</span>
+      <video class="player" id="player" controls playsinline></video>
+      <img class="still" id="stillImg">
+      <div class="hint" id="previewLabel" style="margin-top:6px">Style select karein — uska asal 10-second preview video yahan chalega.</div>
+    </div>
+
+
+
+
+  </div>
+</div>
+
+<div class="main hidden" id="bulkView">
+  <div class="card">
+    <h2>BULK VIDEOS</h2>
+    <div class="hint">Teen videos ki details dein — character Create tab se hi lagega. Ek ek karke queue mein bann jayenge, halat HISTORY mein dikhegi.</div>
+    <div id="bulkRows"></div>
+    <button class="btn big" id="bulkBtn" style="margin-top:12px">GENERATE ALL VIDEOS</button>
+    <div class="log" id="bulkLog" style="margin-top:12px;height:90px">Bulk jobs yahan nazar aayenge.</div>
+  </div>
+</div>
+
+<div class="main single hidden" id="stockView">
+  <div class="col">
+    <div class="card grow">
+      <h2>STOCK VIDEOS — FREE SOURCES</h2>
+      <div class="hint">Story video ka background yahin se tay hota hai: AUTO = har scene ke liye script ke mutabiq nayi stock clip (Pixabay, Pinterest, Coverr). Ya khud search karke ek video chunein.</div>
+      <div class="seg" id="provSeg">
+        <button data-p="Pixabay" class="active">Pixabay</button>
+        <button data-p="Pinterest">Pinterest</button>
+        <button data-p="Coverr">Coverr</button>
+        <button data-p="Wikimedia">Wikimedia</button>
+        <button data-p="Archive.org">Archive.org</button>
+      </div>
+      <div class="row">
+        <input type="text" id="stockQ" placeholder="Search: ocean waves, rain, city night..." style="flex:1">
+        <button class="btn" id="stockSearchBtn" style="padding:6px 13px">SEARCH</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <input type="text" id="pinUrl" placeholder="Ya kisi Pinterest video ka link ho to yahan se import karein (backup)" style="flex:1">
+        <button class="btn ghost" id="pinBtn" style="padding:6px 11px;font-size:12px">IMPORT</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label style="font-size:12px"><b>Background:</b></label>
+        <select id="bgSel" style="flex:1;min-width:0"><option value="">— default (gehra neela) —</option></select>
+        <input type="file" id="bgFile" accept="video/*" style="width:170px">
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label style="font-size:12px">Auto theme:</label>
+        <input type="text" id="bgTheme" placeholder="optional — ocean, village, rain..." style="flex:1">
+        <span class="hint" style="margin:0">sirf AUTO par</span>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label style="font-size:12px">Har clip ki length:</label>
+        <input type="number" id="sceneSecs" value="20" min="5" max="60" style="width:70px"><span class="hint" style="margin:0">seconds (AUTO mein har scene itni der ka)</span>
+      </div>
+      <div class="stock-grid" id="stockGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="main single hidden" id="keysView">
+  <div class="col">
+    <div class="card" id="keysCard">
+      <h2>API KEYS — EK DAFA LAGAYEIN</h2>
+      <div class="hint">Keys tool ke andar save rehti hain. Voice muft hai (koi key nahi). Pixabay pehle se lagi hui hai — Coverr ki apni free key add kar sakte hain.</div>
+      <div class="keyrow"><label>Pixabay</label><input type="password" id="keyPixabay" placeholder="Pixabay API key"><span class="ok" id="okPixabay"></span></div>
+      <div class="keyrow"><label>Coverr</label><input type="password" id="keyCoverr" placeholder="Coverr API key"><span class="ok" id="okCoverr"></span></div>
+      <div class="keyrow"><label>Pinterest ID</label><input type="password" id="keyPinterest" placeholder="Pinterest ID (agar ho to)"><span class="ok" id="okPinterest"></span></div>
+      <button class="btn" id="keysBtn" style="margin-top:8px;padding:7px 14px">KEYS SAVE KAREIN</button>
+    </div>
+  </div>
+</div>
+
+<div class="main single" id="historyWrap">
+  <div class="col">
+    <div class="card grow" id="historyCard">
+      <h2>VIDEO HISTORY</h2>
+      <span class="hint" style="margin-left:6px">ek saath 3 videos — jab ban jayein tab agli 3</span> <span id="histCap" style="margin-left:6px;font-size:12px;font-weight:700;color:var(--accent)"></span> <div style="display:flex;justify-content:flex-end;margin-top:-22px"><button class="btn ghost" style="flex:none;width:auto!important;padding:4px 12px;font-size:12px" onclick="openOutputFolder()">OUTPUT FOLDER</button></div>
+      <div class="hist-list" id="historyList"><div class="hint">Abhi koi video nahi bani.</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let S = { style: 1, caption: null, capMode: "template", provider: "Pixabay",
+          imgB64: null, imgExt: ".png", audioB64: null, audioExt: ".mp3",
+          bgB64: null, bgExt: ".mp4", data: null };
+const $ = id => document.getElementById(id);
+
+function fileToB64(file, cb) {
+  const r = new FileReader();
+  r.onload = () => cb(r.result.split(",")[1]);
+  r.readAsDataURL(file);
+}
+function extOf(name, fb) { const m = /\.[a-z0-9]+$/i.exec(name || ""); return m ? m[0].toLowerCase() : fb; }
+
+// Dashboard theme preferences: stored locally in this browser only.
+const THEME_KEY = "shabeer-studio-theme";
+function applyTheme(name) {
+  const allowed = ["midnight", "white", "neon", "emerald", "glass", "gold"];
+  const theme = allowed.includes(name) ? name : "white";
+  document.body.dataset.theme = theme;
+  const picker = $("themeSelect");
+  if (picker && picker.value !== theme) picker.value = theme;
+  try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+}
+applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || "white"; } catch (_) { return "white"; } })());
+$("themeSelect").addEventListener("change", e => applyTheme(e.target.value));
+
+async function loadStatus() {
+  const d = await (await fetch("/api/status")).json();
+  S.data = d;
+  $("statStyles").textContent = d.styles.length; $("statCaptions").textContent = d.captions.length; $("statVoices").textContent = d.voices.length;
+  $("voiceSel").innerHTML = d.voices.map(v => `<option value="${v.id}">${v.label}</option>`).join("");
+  $("styleGrid").innerHTML = d.styles.map(s => `
+    <div class="style-card ${s.id === S.style ? "sel" : ""}" data-id="${s.id}">
+      <img src="${s.poster}"><div class="nm">${s.id}. ${s.name}${s.faceless ? " (faceless)" : ""}</div>
+    </div>`).join("");
+  document.querySelectorAll(".style-card").forEach(el => el.onclick = () => selectStyle(+el.dataset.id));
+  if (!S.caption && d.captions.length) S.caption = d.captions[0].id;
+  $("capChips").innerHTML = d.captions.map(c => `<div class="chip ${S.caption === c.id ? "sel" : ""}" data-id="${c.id}" data-still="${c.still}">${c.name}</div>`).join("");
+  document.querySelectorAll(".chip").forEach(el => el.onclick = () => selectCaption(el));
+  $("charSel").innerHTML = `<option value="">— koi nahi —</option>` + d.characters.map(c => `<option>${c}</option>`).join("");
+  $("bgSel").innerHTML = `<option value="">— default (gehra neela) —</option><option value="__auto__" selected>AUTO — har scene ki nayi stock video (script ke mutabiq)</option>` + d.stock_files.map(f => `<option>${f}</option>`).join("");
+  $("generateBtn").textContent = "PREVIEW SCENES & RENDER";
+  renderHistory();
+  for (const k of ["pixabay", "coverr", "pinterest"])
+    $("ok" + k[0].toUpperCase() + k.slice(1)).textContent = d.keys[k] ? "lagi hui ✓" : "";
+  buildBulk(d);
+  applyCapMode();
+  selectStyle(S.style, true);
+}
+function selectStyle(id, silent) {
+  S.style = id;
+  document.querySelectorAll(".style-card").forEach(x => x.classList.toggle("sel", +x.dataset.id === id));
+  const st = S.data.styles.find(x => x.id === id);
+  if (st) {
+    $("stillImg").style.display = "none";
+    $("player").style.display = "block";
+    $("player").src = st.preview;
+    $("previewLabel").textContent = `Style ${id} — ${st.name} • 10s PREVIEW (asal preview video)`;
+    if (!silent) $("player").play().catch(() => {});
+  }
+}
+function selectCaption(el) {
+  S.caption = el.dataset.id;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x === el));
+  if (el.dataset.still) {
+    $("player").style.display = "none";
+    $("stillImg").style.display = "block";
+    $("stillImg").src = el.dataset.still;
+    $("previewLabel").textContent = "Caption look: " + el.textContent;
+  }
+}
+function applyCapMode() {
+  const isTemplate = S.capMode === "template";
+  $("capOn").classList.toggle("on", isTemplate);
+  $("capOff").classList.toggle("on", !isTemplate);
+  $("capChips").classList.toggle("off", isTemplate);
+  $("capModeDesc").textContent = isTemplate
+    ? "ON hai — style ki apni asal caption lagegi."
+    : "OFF hai — neeche se chuna hua AAPKA custom caption lagega.";
+}
+$("capOn").onclick = () => { S.capMode = "template"; applyCapMode(); };
+$("capOff").onclick = () => { S.capMode = "custom"; applyCapMode(); };
+
+$("segScript").onclick = () => { $("segScript").classList.add("active"); $("segAudio").classList.remove("active"); $("scriptBox").classList.remove("hidden"); $("audioBox").classList.add("hidden"); };
+$("segAudio").onclick = () => { $("segAudio").classList.add("active"); $("segScript").classList.remove("active"); $("audioBox").classList.remove("hidden"); $("scriptBox").classList.add("hidden"); };
+$("audioFile").onchange = e => { const f = e.target.files[0]; if (!f) return; S.audioExt = extOf(f.name, ".mp3"); $("audioName").textContent = f.name; fileToB64(f, b => S.audioB64 = b); };
+$("imgFile").onchange = e => { const f = e.target.files[0]; if (!f) return; S.imgExt = extOf(f.name, ".png"); fileToB64(f, b => { S.imgB64 = b; $("charPrev").src = "data:image/png;base64," + b; $("charPrev").classList.remove("hidden"); }); };
+$("bgFile").onchange = e => { const f = e.target.files[0]; if (!f) return; S.bgExt = extOf(f.name, ".mp4"); fileToB64(f, b => S.bgB64 = b); };
+$("rembgBtn").onclick = async () => {
+  if (!S.imgB64) { alert("Pehle character image upload karein"); return; }
+  $("rembgBtn").disabled = true; $("rembgBtn").textContent = "REMOVE HO RAHA HAI...";
+  const r = await (await fetch("/api/rembg", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({image_b64: S.imgB64})})).json();
+  $("rembgBtn").disabled = false; $("rembgBtn").textContent = "REMOVE BACKGROUND";
+  if (r.cutout_b64) { S.imgB64 = r.cutout_b64; S.imgExt = ".png"; $("charPrev").src = "data:image/png;base64," + r.cutout_b64; }
+  else alert(r.error || "Background remove nahi hua");
+};
+$("charSaveBtn").onclick = async () => {
+  if (!S.imgB64 || !$("charSaveName").value.trim()) { alert("Image aur naam dono dein"); return; }
+  await fetch("/api/characters/save", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: $("charSaveName").value, ext: S.imgExt, image_b64: S.imgB64})});
+  loadStatus();
+};
+document.querySelectorAll("#provSeg button[data-p]").forEach(b => { if (b.disabled) return; b.onclick = () => {
+  document.querySelectorAll("#provSeg button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); S.provider = b.dataset.p;
+};});
+$("stockSearchBtn").onclick = async () => {
+  $("stockGrid").innerHTML = "<div class='hint'>Search ho raha hai...</div>";
+  const r = await (await fetch("/api/stock/search", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({provider: S.provider, query: $("stockQ").value})})).json();
+  if (r.error) { $("stockGrid").innerHTML = `<div class="hint">${r.error}</div>`; return; }
+  $("stockGrid").innerHTML = r.items.map((it, i) => `<div class="stock-item"><div class="t">${it.title}</div><div>${it.duration ? it.duration + "s • " : ""}${it.w || ""}x${it.h || ""}</div><button class="btn" style="padding:5px 10px;font-size:12px" onclick="dlStock(${i})">DOWNLOAD</button></div>`).join("");
+  window._stockItems = r.items;
+};
+window.dlStock = async i => {
+  const it = window._stockItems[i];
+  const r = await (await fetch("/api/stock/download", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({url: it.url, title: it.title})})).json();
+  if (r.file) { alert("Download ho gaya: " + r.file + " — Background list mein select kar lein"); loadStatus(); }
+  else alert(r.error || "Download fail");
+};
+$("pinBtn").onclick = async () => {
+  const r = await (await fetch("/api/pinterest", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({url: $("pinUrl").value})})).json();
+  if (r.file) { alert("Pinterest video aa gaya: " + r.file); loadStatus(); }
+  else alert(r.error || "Import fail");
+};
+$("voicePlayBtn").onclick = async () => {
+  const v = $("voiceSel").value;
+  $("voicePlayBtn").disabled = true;
+  $("voicePlayMsg").textContent = v + " ki sample voice bann rahi hai...";
+  try {
+    const r = await (await fetch("/api/voice_preview", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({voice: v})})).json();
+    if (r.file) {
+      const a = $("voiceAudio");
+      a.src = "/voice_previews/" + r.file + "?t=" + Date.now();
+      a.style.display = "block";
+      a.play().catch(() => {});
+      $("voicePlayMsg").textContent = v + " — sample tayyar hai";
+    } else {
+      $("voicePlayMsg").textContent = r.error || "Voice nahi bani";
+    }
+  } catch (e) {
+    $("voicePlayMsg").textContent = "Server se rabta nahi hua";
+  }
+  $("voicePlayBtn").disabled = false;
+};
+$("keysBtn").onclick = async () => {
+  await fetch("/api/keys", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({
+    pixabay: $("keyPixabay").value, coverr: $("keyCoverr").value, pinterest: $("keyPinterest").value})});
+  alert("Keys save ho gayi hain"); loadStatus();
+};
+
+function payloadBase() {
+  return { style: S.style,
+           caption_id: S.capMode === "custom" ? S.caption : null,
+           caption_mode: S.capMode,
+           channel_name: $("channelName").value, quality: $("quality").value,
+           title: $("title").value || "video",
+           image_b64: S.imgB64, image_ext: S.imgExt,
+           character_name: $("charSel").value || null,
+           bg_file: ($("bgSel").value && $("bgSel").value !== "__auto__") ? $("bgSel").value : null,
+           bg_auto: $("bgSel").value === "__auto__", bg_theme: $("bgTheme").value,
+           bg_b64: S.bgB64, bg_ext: S.bgExt,
+           scene_seconds: +($("sceneSecs").value || 20) };
+}
+async function startJob(payload, logEl) {
+  const r = await (await fetch("/api/generate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)})).json();
+  if (!r.job_id) { logEl.textContent = "✘ " + (r.error || "Video shuru nahi hui"); return false; }
+  const jid = r.job_id;
+  renderHistory(); $("historyWrap").scrollIntoView({behavior: "smooth", block: "end"});
+  const timer = setInterval(async () => {
+    const j = await (await fetch("/api/job/" + jid)).json();
+    logEl.textContent = (j.log || []).join("\n");
+    logEl.scrollTop = logEl.scrollHeight;
+    if (j.state === "done") { clearInterval(timer); logEl.textContent += "\n✔ TAYYAR: " + j.output; loadStatus(); }
+    if (j.state === "error") { clearInterval(timer); logEl.textContent += "\n✘ ERROR: " + j.error; }
+  }, 2000);
+  return true;
+}
+function collectGenerationPayload() {
+  const p = payloadBase();
+  if (!$("audioBox").classList.contains("hidden")) {
+    if (!S.audioB64) { alert("Pehle audio file chunein"); return null; }
+    p.audio_b64 = S.audioB64; p.audio_ext = S.audioExt;
+  } else {
+    if (!$("script").value.trim()) { alert("Pehle script paste karein"); return null; }
+    p.script = $("script").value; p.voice = $("voiceSel").value;
+  }
+  return p;
+}
+function escapeHtml(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function renderPreviewScenes(pid, scenes) {
+  window._activeAutoPreview = pid;
+  $("autoPreviewPanel").classList.remove("hidden");
+  $("autoPreviewSummary").textContent = `${scenes.length} scenes tayyar. Har clip check karein; final video tabhi render hogi jab aap Approve dabayenge.`;
+  $("autoPreviewScenes").innerHTML = scenes.map(sc => `
+    <article class="scene-preview">
+      <video controls preload="metadata" src="/api/preview-media/${pid}/${encodeURIComponent(sc.file)}"></video>
+      <strong>Scene ${sc.number} · ${sc.start}s–${sc.end}s</strong>
+      <small><b>Visual:</b> ${escapeHtml(sc.query)}</small>
+      <small><b>Source:</b> ${escapeHtml(sc.provider)} · ${escapeHtml(sc.width || 0)}×${escapeHtml(sc.height || 0)} · ${escapeHtml(sc.duration)}s</small>
+      <small>${sc.fallback ? "⚠ Fallback clip/background" : escapeHtml(sc.title)}</small>
+    </article>`).join("");
+  $("generateBtn").disabled = false; $("generateBtn").textContent = "PREVIEW READY — SEE BELOW";
+}
+window.reviewPreview = async pid => {
+  const v = await (await fetch("/api/preview/" + pid)).json();
+  if (v.state !== "preview_ready") { alert("Preview abhi tayyar nahi hai"); return; }
+  showView("createView"); renderPreviewScenes(pid, v.scenes || []);
+  $("autoPreviewPanel").scrollIntoView({behavior: "smooth", block: "start"});
+};
+async function startAutoPreview(payload) {
+  $("generateBtn").disabled = true;
+  $("generateBtn").textContent = "PREPARING SCENE PREVIEWS...";
+  $("autoPreviewPanel").classList.remove("hidden");
+  $("autoPreviewScenes").innerHTML = "";
+  $("autoPreviewSummary").textContent = "Voiceover analyze ho raha hai; scenes ke mutabiq stock footage search chal rahi hai (progress neeche History mein)...";
+  $("jobLog").textContent = "AI Scene Preview prepare ho raha hai...";
+  try {
+    const res = await (await fetch("/api/auto-preview", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})).json();
+    if (!res.preview_id) throw new Error(res.error || "Preview job start nahi hua");
+    const pid = res.preview_id; renderHistory(); $("historyWrap").scrollIntoView({behavior: "smooth", block: "end"});
+    const timer = setInterval(async () => {
+      try {
+        const v = await (await fetch("/api/preview/" + pid)).json();
+        $("jobLog").textContent = (v.log || []).join("\n");
+        $("jobLog").scrollTop = $("jobLog").scrollHeight;
+        if (v.state === "preview_ready") {
+          clearInterval(timer);
+          renderPreviewScenes(pid, v.scenes || []);
+        } else if (v.state === "error") {
+          clearInterval(timer); $("autoPreviewSummary").textContent = "Preview banane mein error: " + (v.error || "unknown");
+          $("generateBtn").disabled = false; $("generateBtn").textContent = "RETRY SCENE PREVIEW";
+        }
+      } catch (e) { clearInterval(timer); $("autoPreviewSummary").textContent = "Preview status check nahi ho saka: " + e.message; $("generateBtn").disabled = false; $("generateBtn").textContent = "RETRY SCENE PREVIEW"; }
+    }, 1800);
+  } catch (e) {
+    $("autoPreviewSummary").textContent = e.message;
+    $("generateBtn").disabled = false; $("generateBtn").textContent = "PREVIEW SCENES & RENDER";
+  }
+}
+$("bgSel").addEventListener("change", () => {
+  $("generateBtn").textContent = $("bgSel").value === "__auto__" ? "PREVIEW SCENES & RENDER" : "GENERATE VIDEO";
+  if ($("bgSel").value !== "__auto__") { $("autoPreviewPanel").classList.add("hidden"); window._activeAutoPreview = null; }
+});
+$("generateBtn").onclick = () => {
+  const p = collectGenerationPayload(); if (!p) return;
+  if (p.bg_auto) { startAutoPreview(p); return; }
+  $("jobLog").textContent = "Job shuru ho raha hai...";
+  startJob(p, $("jobLog"));
+};
+$("approvePreviewBtn").onclick = async () => {
+  const pid = window._activeAutoPreview;
+  if (!pid) { alert("Pehle scene preview tayyar hone dein"); return; }
+  $("approvePreviewBtn").disabled = true; $("approvePreviewBtn").textContent = "RENDER START HO RAHA HAI...";
+  try {
+    const r = await (await fetch("/api/approve-preview", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({preview_id:pid})})).json();
+    if (!r.job_id) throw new Error(r.error || "Render start nahi hua");
+    $("autoPreviewPanel").classList.add("hidden"); $("jobLog").textContent = "Approved scene clips se final rendering shuru..."; renderHistory(); $("historyWrap").scrollIntoView({behavior: "smooth", block: "end"});
+    // Approval already created the render job; poll its ID directly.
+    const logEl = $("jobLog"), jid = r.job_id;
+    const timer = setInterval(async () => {
+      const j = await (await fetch("/api/job/" + jid)).json();
+      logEl.textContent = (j.log || []).join("\n"); logEl.scrollTop = logEl.scrollHeight;
+      if (j.state === "done") { clearInterval(timer); logEl.textContent += "\n✔ FINAL VIDEO READY: " + j.output; loadStatus(); }
+      if (j.state === "error") { clearInterval(timer); logEl.textContent += "\n✘ ERROR: " + j.error; }
+    }, 1800);
+  } catch (e) { alert(e.message); }
+  $("approvePreviewBtn").disabled = false; $("approvePreviewBtn").textContent = "APPROVE ALL & RENDER";
+};
+$("discardPreviewBtn").onclick = () => { if (window._activeAutoPreview) fetch("/api/discard-preview", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({preview_id: window._activeAutoPreview})}).then(renderHistory); $("autoPreviewPanel").classList.add("hidden"); $("autoPreviewScenes").innerHTML = ""; window._activeAutoPreview = null; $("generateBtn").textContent = "PREVIEW SCENES & RENDER"; };
+
+const VIEWS = {createView: "tabCreate", stockView: "tabStock", bulkView: "tabBulk", keysView: "tabKeys"};
+function showView(id) {
+  Object.keys(VIEWS).forEach(v => { $(v).classList.toggle("hidden", v !== id); $(VIEWS[v]).classList.toggle("active", v === id); });
+  document.querySelectorAll(".nav-link").forEach(x => x.classList.toggle("active", x.dataset.target === id));
+}
+Object.entries(VIEWS).forEach(([v, b]) => $(b).onclick = () => { showView(v); window.scrollTo({top: 0, behavior: "smooth"}); });
+document.querySelectorAll(".nav-link").forEach(btn => btn.addEventListener("click", () => {
+  const tg = btn.dataset.target;
+  if (VIEWS[tg]) { showView(tg); window.scrollTo({top: 0, behavior: "smooth"}); }
+  else $("historyWrap").scrollIntoView({behavior: "smooth", block: "end"});
+}));
+
+function buildBulk(d) {
+  $("bulkRows").innerHTML = [1, 2, 3].map(i => `
+    <div class="card" style="margin-top:10px">
+      <b>Video ${i}</b>
+      <div class="row" style="margin-top:8px">
+        <input type="text" id="bt${i}" placeholder="Title" style="width:200px">
+        <select id="bs${i}">${d.styles.map(s => `<option value="${s.id}">${s.id}. ${s.name}</option>`).join("")}</select>
+        <select id="bc${i}"><option value="">Template caption (style ki apni)</option>${d.captions.map(c => `<option value="${c.id}">${c.name}</option>`).join("")}</select>
+      </div>
+      <textarea id="bx${i}" placeholder="Is video ka script... (ya neeche apni audio chunein)" style="margin-top:8px;height:70px"></textarea>
+      <div class="row" style="margin-top:6px"><label style="font-size:12px"><b>Ya apni audio:</b></label><input type="file" id="ba${i}" accept="audio/*"></div>
+    </div>`).join("");
+}
+$("bulkBtn").onclick = async () => {
+  const rows = [];
+  for (let i = 1; i <= 3; i++) {
+    const script = $("bx" + i).value.trim(), f = $("ba" + i).files[0];
+    if (script || f) rows.push({i, script, f});
+  }
+  if (!rows.length) { alert("Kam se kam ek video ka script ya audio dein"); return; }
+  $("bulkBtn").disabled = true; $("bulkLog").textContent = "";
+  let started = 0;
+  for (const r of rows) {
+    const p = payloadBase();
+    if (r.f) { p.audio_b64 = await new Promise(res => fileToB64(r.f, res)); p.audio_ext = extOf(r.f.name, ".mp3"); }
+    else { p.script = r.script; p.voice = $("voiceSel").value; }
+    p.style = +$("bs" + r.i).value;
+    const bc = $("bc" + r.i).value;
+    p.caption_id = bc || null; p.caption_mode = bc ? "custom" : "template";
+    p.title = $("bt" + r.i).value || ("bulk" + r.i);
+    const sink = document.createElement("pre");
+    if (await startJob(p, sink)) { started++; $("bulkLog").textContent += `Video ${r.i} shuru ✔\n`; }
+    else { $("bulkLog").textContent += `Video ${r.i}: ${sink.textContent}\n`; break; }
+  }
+  $("bulkBtn").disabled = false;
+  if (started) for (let i = 1; i <= 3; i++) { $("bx" + i).value = ""; $("ba" + i).value = ""; $("bt" + i).value = ""; }
+};
+
+window.dlOutput = async (e, name) => {
+  const api = window.pywebview && window.pywebview.api;
+  if (api && api.save_file) { e.preventDefault(); const r = await api.save_file(name); if (r && r.error) alert(r.error); return false; }
+  return true;
+};
+window.openOutputFolder = () => {
+  const api = window.pywebview && window.pywebview.api;
+  if (api && api.open_folder) api.open_folder(); else alert("Videos tool ke 'Output' folder mein hain.");
+};
+async function renderHistory() {
+  try {
+    const d = await (await fetch("/api/history")).json();
+    $("histCap").textContent = `${d.active}/${d.max} slots busy`;
+    $("bulkBtn").textContent = d.active >= d.max ? "3 SLOTS BUSY — PEHLI 3 KHATAM HONE DEIN" : "GENERATE ALL VIDEOS";
+    if (!d.jobs.length) { $("historyList").innerHTML = '<div class="hint">Abhi koi video nahi bani — video shuru karte hi yahan live progress dikhegi.</div>'; return; }
+    const nm = id => (S.data && S.data.styles.find(x => x.id === +id) || {}).name || "";
+    $("historyList").innerHTML = d.jobs.map(j => {
+      const pv = j.kind === "preview";
+      const pct = j.state === "done" ? 100 : (j.progress || 0);
+      const label = pv ? ({queued: "LINE MEIN", preparing: "SCENES BAN RAHE HAIN", preview_ready: "PREVIEW READY", error: "ERROR"}[j.state] || j.state)
+                       : ({queued: "LINE MEIN", working: "BAN RAHI HAI", done: "TAYYAR", error: "ERROR"}[j.state] || j.state);
+      const right = j.state === "done" && j.output
+        ? `<a class="btn" style="padding:4px 12px;font-size:12px;text-decoration:none" href="/outputs/${encodeURIComponent(j.output)}" download onclick="return dlOutput(event,'${escapeHtml(j.output)}')"><b>DOWNLOAD</b></a>`
+        : j.state === "preview_ready" ? `<button class="btn" style="padding:4px 12px;font-size:12px" onclick="reviewPreview('${j.id}')">REVIEW &amp; APPROVE</button>`
+        : j.state === "error" ? `<span style="color:#dc2626">${escapeHtml((j.error || "").slice(0, 90))}</span>` : "";
+      return `<div class="hist-row"><div class="hist-top"><b>${escapeHtml(j.title || "video")}</b>
+        <span class="hint" style="margin:0">Style ${j.style} ${nm(j.style)}</span>
+        <span class="badge ${j.state}">${label}</span>
+        <span style="margin-left:auto">${right}</span></div>
+        <div class="pbar"><div style="width:${pct}%"></div></div>
+        <div class="hint" style="margin:4px 0 0">${pct}% ${j.state === "working" || j.state === "preparing" ? "chal raha hai..." : j.state === "queued" ? "line mein hai (ek saath 3)" : j.state === "done" ? "mukammal — DOWNLOAD dabayein" : ""}</div></div>`;
+    }).join("");
+  } catch (e) {}
+}
+setInterval(renderHistory, 3000);
+
+loadStatus();
+</script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+{
+  "video_styles": [
+    {
+      "id": "style_01",
+      "name": "Center Stage Narrator",
+      "dir": "styles/style_01",
+      "status": "live",
+      "category": "Revenge Stories"
+    },
+    {
+      "id": "style_02",
+      "name": "Photo Card Backdrop",
+      "category": "Revenge Stories",
+      "dir": "styles/style_02",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_03",
+      "name": "Aquarium Corner",
+      "category": "Revenge Stories",
+      "dir": "styles/style_03",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_04",
+      "name": "Gameplay Band",
+      "category": "Revenge Stories",
+      "dir": "styles/style_04",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_06",
+      "name": "Big Narrator Black Box",
+      "category": "Revenge Stories",
+      "dir": "styles/style_06",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_07",
+      "name": "Driving Narrator Plate",
+      "category": "Revenge Stories",
+      "dir": "styles/style_07",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_08",
+      "name": "Side Panel Karaoke",
+      "category": "Revenge Stories",
+      "dir": "styles/style_08",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_09",
+      "name": "Left Narrator Gold Edge",
+      "category": "Revenge Stories",
+      "dir": "styles/style_09",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_11",
+      "name": "Panel Narrator Wave",
+      "category": "Revenge Stories",
+      "dir": "styles/style_11",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_12",
+      "name": "Faceless Scenic Green",
+      "category": "Revenge Stories",
+      "dir": "styles/style_12",
+      "status": "awaiting_user_approval",
+      "faceless": true
+    },
+    {
+      "id": "style_13",
+      "name": "Faceless Scenic Blue",
+      "category": "Revenge Stories",
+      "dir": "styles/style_13",
+      "status": "awaiting_user_approval",
+      "faceless": true
+    },
+    {
+      "id": "style_05",
+      "name": "Split Screen Wave",
+      "category": "Revenge Stories",
+      "dir": "styles/style_05",
+      "status": "awaiting_user_approval"
+    },
+    {
+      "id": "style_10",
+      "name": "Top Portrait Caption Card",
+      "category": "Revenge Stories",
+      "dir": "styles/style_10",
+      "status": "awaiting_user_approval"
+    }
+  ],
+  "caption_templates": [
+    {
+      "id": "cap_blue_pill_karaoke",
+      "name": "Blue Pill Karaoke",
+      "file": "styles/style_01/caption_template.json"
+    },
+    {
+      "id": "cap_blue_box_karaoke",
+      "name": "Blue Box Karaoke",
+      "file": "styles/style_02/caption_template.json"
+    },
+    {
+      "id": "cap_pink_glow_sentence",
+      "name": "Pink Glow Sentence",
+      "file": "styles/style_03/caption_template.json"
+    },
+    {
+      "id": "cap_band_sentence",
+      "name": "Band Sentence",
+      "file": "styles/style_04/caption_template.json"
+    },
+    {
+      "id": "cap_black_box_sentence",
+      "name": "Black Box Sentence",
+      "file": "styles/style_06/caption_template.json"
+    },
+    {
+      "id": "cap_outline_sentence",
+      "name": "Outline Sentence",
+      "file": "styles/style_07/caption_template.json"
+    },
+    {
+      "id": "cap_yellow_karaoke_pop",
+      "name": "Yellow Karaoke Pop",
+      "file": "styles/style_08/caption_template.json"
+    },
+    {
+      "id": "cap_gold_edge_box",
+      "name": "Gold Edge Box",
+      "file": "styles/style_09/caption_template.json"
+    },
+    {
+      "id": "cap_slim_band_sentence",
+      "name": "Slim Band Sentence",
+      "file": "styles/style_11/caption_template.json"
+    },
+    {
+      "id": "cap_lime_sentence",
+      "name": "Lime Sentence",
+      "file": "styles/style_12/caption_template.json"
+    },
+    {
+      "id": "cap_blue_outline_sentence",
+      "name": "Blue Outline Sentence",
+      "file": "styles/style_13/caption_template.json"
+    },
+    {
+      "id": "cap_soft_box_sentence",
+      "name": "Soft Box Sentence",
+      "file": "styles/style_05/caption_template.json"
+    },
+    {
+      "id": "cap_big_card_bold",
+      "name": "Big Card Bold",
+      "file": "styles/style_10/caption_template.json"
+    },
+    {
+      "id": "cap_sunset_pop_karaoke",
+      "name": "Sunset Pop Karaoke",
+      "file": "captions/cap_sunset_pop_karaoke.json"
+    },
+    {
+      "id": "cap_candy_pink_pill",
+      "name": "Candy Pink Pill",
+      "file": "captions/cap_candy_pink_pill.json"
+    },
+    {
+      "id": "cap_lemon_drop_box",
+      "name": "Lemon Drop Box",
+      "file": "captions/cap_lemon_drop_box.json"
+    },
+    {
+      "id": "cap_ocean_teal_karaoke",
+      "name": "Ocean Teal Karaoke",
+      "file": "captions/cap_ocean_teal_karaoke.json"
+    },
+    {
+      "id": "cap_royal_gold_karaoke",
+      "name": "Royal Gold Karaoke",
+      "file": "captions/cap_royal_gold_karaoke.json"
+    },
+    {
+      "id": "cap_violet_glow",
+      "name": "Violet Glow",
+      "file": "captions/cap_violet_glow.json"
+    },
+    {
+      "id": "cap_neon_nights",
+      "name": "Neon Nights",
+      "file": "captions/cap_neon_nights.json"
+    },
+    {
+      "id": "cap_coral_band",
+      "name": "Coral Band",
+      "file": "captions/cap_coral_band.json"
+    },
+    {
+      "id": "cap_mint_fresh_box",
+      "name": "Mint Fresh Box",
+      "file": "captions/cap_mint_fresh_box.json"
+    },
+    {
+      "id": "cap_cherry_red_pill",
+      "name": "Cherry Red Pill",
+      "file": "captions/cap_cherry_red_pill.json"
+    },
+    {
+      "id": "cap_sky_blue_box",
+      "name": "Sky Blue Box",
+      "file": "captions/cap_sky_blue_box.json"
+    },
+    {
+      "id": "cap_lime_punch",
+      "name": "Lime Punch",
+      "file": "captions/cap_lime_punch.json"
+    },
+    {
+      "id": "cap_magenta_pop_box",
+      "name": "Magenta Pop Box",
+      "file": "captions/cap_magenta_pop_box.json"
+    },
+    {
+      "id": "cap_classic_news_band",
+      "name": "Classic News Band",
+      "file": "captions/cap_classic_news_band.json"
+    },
+    {
+      "id": "cap_midnight_word_pop",
+      "name": "Midnight Word Pop",
+      "file": "captions/cap_midnight_word_pop.json"
+    },
+    {
+      "id": "cap_peach_soft_box",
+      "name": "Peach Soft Box",
+      "file": "captions/cap_peach_soft_box.json"
+    },
+    {
+      "id": "cap_aqua_karaoke",
+      "name": "Aqua Karaoke",
+      "file": "captions/cap_aqua_karaoke.json"
+    },
+    {
+      "id": "cap_tangerine_bold",
+      "name": "Tangerine Bold",
+      "file": "captions/cap_tangerine_bold.json"
+    },
+    {
+      "id": "cap_lavender_pill",
+      "name": "Lavender Pill",
+      "file": "captions/cap_lavender_pill.json"
+    },
+    {
+      "id": "cap_emerald_karaoke",
+      "name": "Emerald Karaoke",
+      "file": "captions/cap_emerald_karaoke.json"
+    },
+    {
+      "id": "cap_ruby_glow",
+      "name": "Ruby Glow",
+      "file": "captions/cap_ruby_glow.json"
+    },
+    {
+      "id": "cap_ivory_clean",
+      "name": "Ivory Clean",
+      "file": "captions/cap_ivory_clean.json"
+    },
+    {
+      "id": "cap_shadow_pop",
+      "name": "Shadow Pop",
+      "file": "captions/cap_shadow_pop.json"
+    },
+    {
+      "id": "cap_bubble_gum_karaoke",
+      "name": "Bubble Gum Karaoke",
+      "file": "captions/cap_bubble_gum_karaoke.json"
+    },
+    {
+      "id": "cap_deep_sea_band",
+      "name": "Deep Sea Band",
+      "file": "captions/cap_deep_sea_band.json"
+    },
+    {
+      "id": "cap_golden_hour_band",
+      "name": "Golden Hour Band",
+      "file": "captions/cap_golden_hour_band.json"
+    },
+    {
+      "id": "cap_frost_white_box",
+      "name": "Frost White Box",
+      "file": "captions/cap_frost_white_box.json"
+    },
+    {
+      "id": "cap_electric_blue_karaoke",
+      "name": "Electric Blue Karaoke",
+      "file": "captions/cap_electric_blue_karaoke.json"
+    },
+    {
+      "id": "cap_rose_gold_pill",
+      "name": "Rose Gold Pill",
+      "file": "captions/cap_rose_gold_pill.json"
+    },
+    {
+      "id": "cap_slate_pro_box",
+      "name": "Slate Pro Box",
+      "file": "captions/cap_slate_pro_box.json"
+    },
+    {
+      "id": "cap_turquoise_pop",
+      "name": "Turquoise Pop",
+      "file": "captions/cap_turquoise_pop.json"
+    },
+    {
+      "id": "cap_amber_box",
+      "name": "Amber Box",
+      "file": "captions/cap_amber_box.json"
+    },
+    {
+      "id": "cap_indigo_nights_pill",
+      "name": "Indigo Nights Pill",
+      "file": "captions/cap_indigo_nights_pill.json"
+    },
+    {
+      "id": "cap_crimson_band",
+      "name": "Crimson Band",
+      "file": "captions/cap_crimson_band.json"
+    },
+    {
+      "id": "cap_pearl_outline",
+      "name": "Pearl Outline",
+      "file": "captions/cap_pearl_outline.json"
+    },
+    {
+      "id": "cap_jungle_green_band",
+      "name": "Jungle Green Band",
+      "file": "captions/cap_jungle_green_band.json"
+    },
+    {
+      "id": "cap_solar_yellow",
+      "name": "Solar Yellow",
+      "file": "captions/cap_solar_yellow.json"
+    },
+    {
+      "id": "cap_arctic_cyan",
+      "name": "Arctic Cyan",
+      "file": "captions/cap_arctic_cyan.json"
+    },
+    {
+      "id": "cap_mocha_box",
+      "name": "Mocha Box",
+      "file": "captions/cap_mocha_box.json"
+    },
+    {
+      "id": "cap_plum_pill",
+      "name": "Plum Pill",
+      "file": "captions/cap_plum_pill.json"
+    },
+    {
+      "id": "cap_steel_blue_karaoke",
+      "name": "Steel Blue Karaoke",
+      "file": "captions/cap_steel_blue_karaoke.json"
+    },
+    {
+      "id": "cap_watermelon_pop",
+      "name": "Watermelon Pop",
+      "file": "captions/cap_watermelon_pop.json"
+    },
+    {
+      "id": "cap_charcoal_band",
+      "name": "Charcoal Band",
+      "file": "captions/cap_charcoal_band.json"
+    },
+    {
+      "id": "cap_blush_box",
+      "name": "Blush Box",
+      "file": "captions/cap_blush_box.json"
+    },
+    {
+      "id": "cap_sapphire_glow",
+      "name": "Sapphire Glow",
+      "file": "captions/cap_sapphire_glow.json"
+    },
+    {
+      "id": "cap_olive_grove_box",
+      "name": "Olive Grove Box",
+      "file": "captions/cap_olive_grove_box.json"
+    },
+    {
+      "id": "cap_hot_pink_karaoke",
+      "name": "Hot Pink Karaoke",
+      "file": "captions/cap_hot_pink_karaoke.json"
+    },
+    {
+      "id": "cap_silver_screen_box",
+      "name": "Silver Screen Box",
+      "file": "captions/cap_silver_screen_box.json"
+    },
+    {
+      "id": "cap_rainbow_pop",
+      "name": "Rainbow Pop",
+      "file": "captions/cap_rainbow_pop.json"
+    },
+    {
+      "id": "cap_underline_pop",
+      "name": "Underline Pop",
+      "file": "captions/cap_underline_pop.json"
+    }
+  ],
+  "categories": [
+    "Revenge Stories"
+  ]
+}
